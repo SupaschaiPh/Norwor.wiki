@@ -11,7 +11,7 @@ ref : [@Krit789](https://github.com/Krit789)
    ```bash
    sudo docker nginx load --input nginx-cni.tar
    ```
-3. รัน
+3. รัน docker container จาก image
 
    <img width="550" alt="image" src="https://github.com/SupaschaiPh/Norwor/assets/112678332/312ae58b-f841-4128-91c4-149c694ec964">
    <img width="550" alt="image" src="https://github.com/SupaschaiPh/Norwor/assets/112678332/58757e85-820c-4b12-b6c5-b6521b4752ae">

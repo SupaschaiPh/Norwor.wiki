@@ -19,6 +19,12 @@ ref : [@Krit789](https://github.com/Krit789)
    ```bash
    docker run -p 80:80/tcp -p 1935:1935/tcp -v "./nginx.conf:/usr/local/nginx/conf/nginx.conf:ro" <image_name/image_id>
    ```
+   * `docker run`: เริ่มต้นคำสั่งเพื่อสร้างและรันคอนเทนเนอร์ Docker จาก image ที่ระบุ
+   * `-p 80:80/tcp -p 1935:1935/tcp`: กำหนดการแมปพอร์ต (port mapping) ในคอนเทนเนอร์ Docker โดย 
+     * `-p 80:80/tcp` คือการแมปพอร์ต 80 ของโฮสต์ไปยังพอร์ต 80 ของคอนเทนเนอร์ (สำหรับการใช้งาน HTTP) 
+     * `-p 1935:1935/tcp` คือการแมปพอร์ต 1935 ของโฮสต์ไปยังพอร์ต 1935 ของคอนเทนเนอร์ (สำหรับการใช้งาน RTMP)
+   * `-v "./nginx.conf:/usr/local/nginx/conf/nginx.conf:ro"`: กำหนดการแมปไดเรกทอรี (volume mapping) เพื่อให้เข้าถึงไฟล์ `nginx.conf` ในโฮสต์และเชื่อมต่อกับไฟล์ `nginx.conf` ในคอนเทนเนอร์ โดย `./nginx.conf` คือตำแหน่งของไฟล์ `nginx.conf` ในโฮสต์ และ` /usr/local/nginx/conf/nginx.conf` คือตำแหน่งของไฟล์ `nginx.conf` ในคอนเทนเนอร์ ตัวเลือก `:ro` หมายถึงการกำหนดให้เป็นโหมดอ่านอย่างเดียว (read-only) สำหรับไฟล์ในคอนเทนเนอร์ เพื่อป้องกันการเปลี่ยนแปลงจากภายนอกคอนเทนเนอร์
+   * `<image_name/image_id>`: ชื่อหรือ ID ของ image ที่จะใช้สร้างคอนเทนเนอร์
    Ex.
    ```bash
    sudo docker run -p 80:80/tcp -p 1935:1935/tcp -v "./nginx.conf:/usr/local/nginx/conf/nginx.conf:ro" nginx-cni

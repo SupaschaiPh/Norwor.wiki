@@ -9,6 +9,8 @@ DB_PATH =  #ไม่บังคับ: ควรใส่เป็น absolute
 
 
 SHOW_DEBUG = # true or false
+WEB_SERVER_HEALTH_URL = #กำลังทำ
+STEAMING_SERVER_HEALTH_URL = #กำลังทำ
 ```
 ค่า env ที่จำเป็น (เฉพาะ run dev เท่านั้น)
 ```.env
